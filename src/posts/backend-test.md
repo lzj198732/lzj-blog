@@ -13,5 +13,9 @@ cover: "/images/backend-test/005934_d1a430db.png"
 - 验证封面上传
 - 验证生成 Markdown 并推送 Git
 
+正文插图示例：
+
+![inpost 示例](/images/inpost/012120_a1750c97.png)
+
 > 本文章用于端到端验证，确认无误后可在后台删除。
 
