@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { posts } from '../posts';
+---
+
+<Base title="我的博客" description="部署在 Cloudflare Pages 上的静态博客">
+  <h1>你好，欢迎来到我的博客 👋</h1>
+  <p class="post-desc">这里记录技术笔记、工程经验与日常思考。站点由 Cloudflare Pages 托管，每次推送代码自动发布。</p>
+
+  <ul class="post-list">
+    {
+      posts.map((post) => (
+        <li>
+          <div class="post-date">{post.date}</div>
+          <a class="post-title" href={`/blog/${post.slug}/`}>{post.title}</a>
+          <p class="post-desc">{post.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  const modules = import.meta.glob('../../posts/*.md', { eager: true });
+  return Object.entries(modules).map(([path, mod]) => {
+    const slug = path.split('/').pop()!.replace(/\.md$/, '');
+    return { params: { slug }, props: { mod } };
+  });
+}
+
+const { mod } = Astro.props;
+const fm = (mod as any).frontmatter;
+const Post = (mod as any).default;
+---
+
+<Base title={fm.title} description={fm.description}>
+  <article class="prose">
+    <div class="post-date">{fm.date}</div>
+    <h1>{fm.title}</h1>
+    <Post />
+  </article>
+</Base>
