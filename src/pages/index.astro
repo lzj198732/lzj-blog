@@ -33,13 +33,8 @@ const avatarSrc = avatarExt ? `/images/avatar.${avatarExt}` : null;
         <p style="text-align:center;color:#999;">还没有发布文章，去后台写第一篇吧。</p>
       ) : (
         <ul class="post-list">
-          {posts.map((post) => (
+          {posts.slice(0, 9).map((post) => (
             <li class="card">
-              {post.cover && (
-                <a class="card-cover" href={`/blog/${post.slug}/`}>
-                  <img src={post.cover} alt={post.title} loading="lazy" />
-                </a>
-              )}
               <div class="card-body">
                 <div class="card-meta">
                   {post.category && <span class="badge">{post.category}</span>}
