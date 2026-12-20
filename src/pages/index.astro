@@ -3,22 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import { posts } from '../posts';
+import galleryData from '../gallery.json';
 
 const avatarExt = ['jpg', 'jpeg', 'png', 'webp'].find((ext) =>
   fs.existsSync(path.resolve('./public/images/avatar.' + ext))
 );
 const avatarSrc = avatarExt ? `/images/avatar.${avatarExt}` : null;
 
-const galleryDir = path.resolve('./public/images/gallery');
-let galleryImages: { src: string; name: string }[] = [];
-if (fs.existsSync(galleryDir)) {
-  galleryImages = fs
-    .readdirSync(galleryDir)
-    .filter((f) => /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(f))
-    .sort((a, b) => b.localeCompare(a))
-    .slice(0, 8)
-    .map((f) => ({ src: `/images/gallery/${f}`, name: f }));
-}
+const galleryImages = galleryData.slice(0, 8);
 ---
 
 <Base title="刘志军 | 个人博客" description="知不足而奋进，望远山而力行">
@@ -74,7 +66,8 @@ if (fs.existsSync(galleryDir)) {
         <div class="home-gallery">
           {galleryImages.map((img) => (
             <a class="home-gallery-item" href="/gallery/">
-              <img src={img.src} alt={img.name} loading="lazy" />
+              <img src={img.file} alt={img.title} loading="lazy" />
+              <span class="home-gallery-cap">{img.title}</span>
             </a>
           ))}
         </div>

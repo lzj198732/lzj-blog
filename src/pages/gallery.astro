@@ -1,20 +1,11 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import Base from '../layouts/Base.astro';
+import galleryData from '../gallery.json';
 
-const dir = path.resolve('./public/images/gallery');
-let files: string[] = [];
-if (fs.existsSync(dir)) {
-  files = fs
-    .readdirSync(dir)
-    .filter((f) => /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(f))
-    .sort((a, b) => b.localeCompare(a));
-}
-const images = files.map((f) => ({ src: `/images/gallery/${f}`, name: f }));
+const images = galleryData;
 ---
 
-<Base title="相册" description="本站图片素材">
+<Base title="相册" description="本站照片相册">
   <div class="wrap" style="padding:60px 20px 60px;">
     <h2 class="section-title">相册</h2>
 
@@ -23,12 +14,16 @@ const images = files.map((f) => ({ src: `/images/gallery/${f}`, name: f }));
         <div class="gallery-grid" id="gallery-grid">
           {images.map((img, i) => (
             <div class="gallery-item" onclick={`openLightbox(${i})`}>
-              <img src={img.src} alt={img.name} loading="lazy" />
+              <img src={img.file} alt={img.title} loading="lazy" />
+              <div class="gallery-cap">
+                <span class="gallery-cap-title">{img.title}</span>
+                {img.category && <span class="badge">{img.category}</span>}
+              </div>
             </div>
           ))}
         </div>
       ) : (
-        <p style="text-align:center;color:#999;">还没有图片，先在后台素材库上传一张。</p>
+        <p style="text-align:center;color:#999;">还没有照片，先在后台素材库上传。</p>
       )
     }
   </div>
