@@ -1,13 +1,24 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import { posts } from '../posts';
+
+const avatarExt = ['jpg', 'jpeg', 'png', 'webp'].find((ext) =>
+  fs.existsSync(path.resolve('./public/images/avatar.' + ext))
+);
+const avatarSrc = avatarExt ? `/images/avatar.${avatarExt}` : null;
 ---
 
 <Base title="刘志军 | 个人博客" description="知不足而奋进，望远山而力行">
   <section class="banner">
     <div class="stars"></div>
     <div class="banner-content">
-      <div class="avatar">刘</div>
+      {avatarSrc ? (
+        <img class="avatar" src={avatarSrc} alt="头像" />
+      ) : (
+        <div class="avatar">刘</div>
+      )}
       <h1 class="banner-name">刘志军</h1>
       <div class="banner-age">1987 年 · 技术爱好者</div>
       <p class="banner-motto">知不足而奋进，望远山而力行</p>

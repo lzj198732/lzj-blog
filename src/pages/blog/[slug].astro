@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { posts } from '../../posts';
 
 export function getStaticPaths() {
   const modules = import.meta.glob('../../posts/*.md', { eager: true });
@@ -12,6 +13,11 @@ export function getStaticPaths() {
 const { mod } = Astro.props;
 const fm = (mod as any).frontmatter;
 const Post = (mod as any).default;
+
+const slug = Astro.params.slug!;
+const idx = posts.findIndex((p) => p.slug === slug);
+const newer = idx > 0 ? posts[idx - 1] : undefined;
+const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : undefined;
 ---
 
 <Base title={fm.title} description={fm.description}>
@@ -24,5 +30,29 @@ const Post = (mod as any).default;
       <h1>{fm.title}</h1>
       <Post />
     </article>
+
+    <div class="article-nav">
+      {older ? (
+        <a class="nav-btn" href={`/blog/${older.slug}/`}>
+          <div class="nav-label">← 上一篇（更早）</div>
+          <div class="nav-title">{older.title}</div>
+        </a>
+      ) : (
+        <div class="nav-btn disabled">
+          <div class="nav-label">← 没有更早的文章了</div>
+        </div>
+      )}
+
+      {newer ? (
+        <a class="nav-btn" href={`/blog/${newer.slug}/`} style="text-align:right;">
+          <div class="nav-label">下一篇（更新）→</div>
+          <div class="nav-title">{newer.title}</div>
+        </a>
+      ) : (
+        <div class="nav-btn disabled" style="text-align:right;">
+          <div class="nav-label">已是最新一篇</div>
+        </div>
+      )}
+    </div>
   </div>
 </Base>

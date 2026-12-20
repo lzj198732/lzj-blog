@@ -11,6 +11,7 @@ if (fs.existsSync(dir)) {
     .filter((f) => /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(f))
     .sort((a, b) => b.localeCompare(a));
 }
+const images = files.map((f) => ({ src: `/images/gallery/${f}`, name: f }));
 ---
 
 <Base title="相册" description="本站图片素材">
@@ -18,12 +19,12 @@ if (fs.existsSync(dir)) {
     <h2 class="section-title">相册</h2>
 
     {
-      files.length ? (
-        <div class="gallery-grid">
-          {files.map((f) => (
-            <a href={`/images/gallery/${f}`} target="_blank" rel="noopener">
-              <img src={`/images/gallery/${f}`} alt={f} loading="lazy" />
-            </a>
+      images.length ? (
+        <div class="gallery-grid" id="gallery-grid">
+          {images.map((img, i) => (
+            <div class="gallery-item" onclick={`openLightbox(${i})`}>
+              <img src={img.src} alt={img.name} loading="lazy" />
+            </div>
           ))}
         </div>
       ) : (
@@ -31,4 +32,49 @@ if (fs.existsSync(dir)) {
       )
     }
   </div>
+
+  {
+    images.length > 0 && (
+      <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-nav lightbox-prev" onclick="prevImage()">&#10094;</div>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <div class="lightbox-nav lightbox-next" onclick="nextImage()">&#10095;</div>
+      </div>
+    )
+  }
+
+  <script>
+    const grid = document.getElementById('gallery-grid');
+    const imgs = grid
+      ? Array.from(grid.querySelectorAll('img')).map((img) => ({
+          src: img.getAttribute('src'),
+          name: img.getAttribute('alt'),
+        }))
+      : [];
+    let currentIndex = 0;
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+
+    function showImage(i) {
+      currentIndex = (i + imgs.length) % imgs.length;
+      lbImg.src = imgs[currentIndex].src;
+      lbImg.alt = imgs[currentIndex].name;
+      lbCap.textContent = imgs[currentIndex].name;
+    }
+    window.openLightbox = (i) => { showImage(i); lb.classList.add('active'); };
+    window.closeLightbox = () => lb.classList.remove('active');
+    window.prevImage = () => showImage(currentIndex - 1);
+    window.nextImage = () => showImage(currentIndex + 1);
+
+    lb?.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lb?.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') prevImage();
+      if (e.key === 'ArrowRight') nextImage();
+    });
+  </script>
 </Base>
