@@ -10,10 +10,22 @@ import { posts } from '../posts';
   <ul class="post-list">
     {
       posts.map((post) => (
-        <li>
-          <div class="post-date">{post.date}</div>
-          <a class="post-title" href={`/blog/${post.slug}/`}>{post.title}</a>
-          <p class="post-desc">{post.description}</p>
+        <li class="card">
+          <a class="card-cover" href={`/blog/${post.slug}/`}>
+            {post.cover ? (
+              <img src={post.cover} alt={post.title} loading="lazy" />
+            ) : (
+              <div class="cover-ph">✍️</div>
+            )}
+          </a>
+          <div class="card-body">
+            <div class="card-meta">
+              {post.category && <span class="badge">{post.category}</span>}
+              <span class="post-date">{post.date}</span>
+            </div>
+            <a class="post-title" href={`/blog/${post.slug}/`}>{post.title}</a>
+            <p class="post-desc">{post.description}</p>
+          </div>
         </li>
       ))
     }

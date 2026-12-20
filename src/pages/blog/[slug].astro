@@ -16,7 +16,10 @@ const Post = (mod as any).default;
 
 <Base title={fm.title} description={fm.description}>
   <article class="prose">
-    <div class="post-date">{fm.date}</div>
+    <div class="card-meta">
+      {fm.category && <span class="badge">{fm.category}</span>}
+      <span class="post-date">{fm.date}</span>
+    </div>
     <h1>{fm.title}</h1>
     <Post />
   </article>

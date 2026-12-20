@@ -1,0 +1,33 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+
+const dir = path.resolve('./public/images/gallery');
+let files: string[] = [];
+if (fs.existsSync(dir)) {
+  files = fs
+    .readdirSync(dir)
+    .filter((f) => /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(f))
+    .sort((a, b) => b.localeCompare(a));
+}
+---
+
+<Base title="相册" description="本站图片素材">
+  <h1>相册 🖼</h1>
+  <p class="post-desc">这里收集本站使用的图片素材，点击可查看原图。</p>
+
+  {
+    files.length ? (
+      <div class="gallery-grid">
+        {files.map((f) => (
+          <a href={`/images/gallery/${f}`} target="_blank" rel="noopener">
+            <img src={`/images/gallery/${f}`} alt={f} loading="lazy" />
+          </a>
+        ))}
+      </div>
+    ) : (
+      <p class="post-desc">还没有图片，先在后台素材库上传一张。</p>
+    )
+  }
+</Base>

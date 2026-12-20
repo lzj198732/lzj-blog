@@ -3,6 +3,8 @@ export interface PostMeta {
   title: string;
   date: string;
   description: string;
+  cover?: string;
+  category?: string;
 }
 
 const modules = import.meta.glob('./posts/*.md', { eager: true });
@@ -16,6 +18,8 @@ export const posts: PostMeta[] = Object.entries(modules)
       title: fm.title,
       date: fm.date,
       description: fm.description,
+      cover: fm.cover || '',
+      category: fm.category || '',
     };
   })
   .sort((a, b) => b.date.localeCompare(a.date));
