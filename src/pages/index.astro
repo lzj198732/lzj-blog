@@ -8,6 +8,17 @@ const avatarExt = ['jpg', 'jpeg', 'png', 'webp'].find((ext) =>
   fs.existsSync(path.resolve('./public/images/avatar.' + ext))
 );
 const avatarSrc = avatarExt ? `/images/avatar.${avatarExt}` : null;
+
+const galleryDir = path.resolve('./public/images/gallery');
+let galleryImages: { src: string; name: string }[] = [];
+if (fs.existsSync(galleryDir)) {
+  galleryImages = fs
+    .readdirSync(galleryDir)
+    .filter((f) => /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(f))
+    .sort((a, b) => b.localeCompare(a))
+    .slice(0, 6)
+    .map((f) => ({ src: `/images/gallery/${f}`, name: f }));
+}
 ---
 
 <Base title="刘志军 | 个人博客" description="知不足而奋进，望远山而力行">
@@ -48,6 +59,27 @@ const avatarSrc = avatarExt ? `/images/avatar.${avatarExt}` : null;
             </li>
           ))}
         </ul>
+      )
+    }
+  </div>
+
+  <div class="wrap" style="padding-bottom:60px;">
+    <div class="section-head">
+      <h2 class="section-title" style="margin:0;">相册</h2>
+      <a class="more-link" href="/gallery/">查看全部 →</a>
+    </div>
+
+    {
+      galleryImages.length ? (
+        <div class="home-gallery">
+          {galleryImages.map((img) => (
+            <a class="home-gallery-item" href="/gallery/">
+              <img src={img.src} alt={img.name} loading="lazy" />
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p style="text-align:center;color:#999;">还没有照片，先在后台素材库上传。</p>
       )
     }
   </div>
