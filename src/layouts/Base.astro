@@ -167,11 +167,14 @@ const { title, description = '知不足而奋进，望远山而力行' } = Astro
       pre { background: rgba(0, 0, 0, 0.35); color: #e6edf3; padding: 16px; border-radius: 10px; overflow: auto; }
       pre code { background: transparent; padding: 0; }
 
-      /* 版块标题行 */
-      .section-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 24px; }
-      .section-head .section-title::after { display: none; }
-      .more-link { color: var(--accent); text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
-      .more-link:hover { color: #fff; }
+      /* 内容下方的「更多」按钮 */
+      .more-row { display: flex; justify-content: center; margin-top: 30px; }
+      .more-btn {
+        display: inline-block; padding: 10px 26px; border-radius: 999px;
+        border: 1px solid var(--accent); color: var(--accent);
+        text-decoration: none; font-size: 0.95rem; transition: all 0.25s;
+      }
+      .more-btn:hover { background: var(--accent); color: #101018; }
 
       /* 首页相册网格 */
       .home-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }

@@ -35,42 +35,49 @@ const galleryImages = galleryData.slice(0, 8);
       posts.length === 0 ? (
         <p style="text-align:center;color:#999;">还没有发布文章，去后台写第一篇吧。</p>
       ) : (
-        <ul class="post-list">
-          {posts.slice(0, 9).map((post) => (
-            <li class="card">
-              <div class="card-body">
-                <h3>
-                  <a class="post-title" href={`/blog/${post.slug}/`}>{post.title}</a>
-                </h3>
-                {post.description && <p class="post-desc">{post.description}</p>}
-                <div class="card-meta">
-                  {post.category && <span class="badge">{post.category}</span>}
-                  <span class="post-date">{post.date}</span>
+        <>
+          <ul class="post-list">
+            {posts.slice(0, 9).map((post) => (
+              <li class="card">
+                <div class="card-body">
+                  <h3>
+                    <a class="post-title" href={`/blog/${post.slug}/`}>{post.title}</a>
+                  </h3>
+                  {post.description && <p class="post-desc">{post.description}</p>}
+                  <div class="card-meta">
+                    {post.category && <span class="badge">{post.category}</span>}
+                    <span class="post-date">{post.date}</span>
+                  </div>
                 </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+          <div class="more-row">
+            <a class="more-btn" href="/articles/">更多文章 →</a>
+          </div>
+        </>
       )
     }
   </div>
 
   <div class="wrap" style="padding-bottom:60px;">
-    <div class="section-head">
-      <h2 class="section-title" style="margin:0;">相册</h2>
-      <a class="more-link" href="/gallery/">查看全部 →</a>
-    </div>
+    <h2 class="section-title">相册</h2>
 
     {
       galleryImages.length ? (
-        <div class="home-gallery">
-          {galleryImages.map((img) => (
-            <a class="home-gallery-item" href="/gallery/">
-              <img src={img.file} alt={img.title} loading="lazy" />
-              <span class="home-gallery-cap">{img.title}</span>
-            </a>
-          ))}
-        </div>
+        <>
+          <div class="home-gallery">
+            {galleryImages.map((img) => (
+              <a class="home-gallery-item" href="/gallery/">
+                <img src={img.file} alt={img.title} loading="lazy" />
+                <span class="home-gallery-cap">{img.title}</span>
+              </a>
+            ))}
+          </div>
+          <div class="more-row">
+            <a class="more-btn" href="/gallery/">更多相册 →</a>
+          </div>
+        </>
       ) : (
         <p style="text-align:center;color:#999;">还没有照片，先在后台素材库上传。</p>
       )
