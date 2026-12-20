@@ -3,31 +3,46 @@ import Base from '../layouts/Base.astro';
 import { posts } from '../posts';
 ---
 
-<Base title="我的博客" description="部署在 Cloudflare Pages 上的静态博客">
-  <h1>你好，欢迎来到我的博客 👋</h1>
-  <p class="post-desc">这里记录技术笔记、工程经验与日常思考。站点由 Cloudflare Pages 托管，每次推送代码自动发布。</p>
+<Base title="刘志军 | 个人博客" description="知不足而奋进，望远山而力行">
+  <section class="banner">
+    <div class="stars"></div>
+    <div class="banner-content">
+      <div class="avatar">刘</div>
+      <h1 class="banner-name">刘志军</h1>
+      <div class="banner-age">1987 年 · 技术爱好者</div>
+      <p class="banner-motto">知不足而奋进，望远山而力行</p>
+    </div>
+  </section>
 
-  <ul class="post-list">
+  <div class="wrap" style="padding-top:60px; padding-bottom:60px;">
+    <h2 class="section-title">技术分享</h2>
+
     {
-      posts.map((post) => (
-        <li class="card">
-          <a class="card-cover" href={`/blog/${post.slug}/`}>
-            {post.cover ? (
-              <img src={post.cover} alt={post.title} loading="lazy" />
-            ) : (
-              <div class="cover-ph">✍️</div>
-            )}
-          </a>
-          <div class="card-body">
-            <div class="card-meta">
-              {post.category && <span class="badge">{post.category}</span>}
-              <span class="post-date">{post.date}</span>
-            </div>
-            <a class="post-title" href={`/blog/${post.slug}/`}>{post.title}</a>
-            <p class="post-desc">{post.description}</p>
-          </div>
-        </li>
-      ))
+      posts.length === 0 ? (
+        <p style="text-align:center;color:#999;">还没有发布文章，去后台写第一篇吧。</p>
+      ) : (
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li class="card">
+              {post.cover && (
+                <a class="card-cover" href={`/blog/${post.slug}/`}>
+                  <img src={post.cover} alt={post.title} loading="lazy" />
+                </a>
+              )}
+              <div class="card-body">
+                <div class="card-meta">
+                  {post.category && <span class="badge">{post.category}</span>}
+                  <span class="post-date">{post.date}</span>
+                </div>
+                <h3>
+                  <a class="post-title" href={`/blog/${post.slug}/`}>{post.title}</a>
+                </h3>
+                {post.description && <p class="post-desc">{post.description}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )
     }
-  </ul>
+  </div>
 </Base>
