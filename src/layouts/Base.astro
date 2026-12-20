@@ -78,6 +78,28 @@ const { title, description = '知不足而奋进，望远山而力行' } = Astro
         background-size: 200px 200px;
         animation: twinkle 3s infinite alternate;
       }
+      /* 纯 CSS 星球，无图片无 JS，缓慢漂浮 */
+      .planet {
+        position: absolute; border-radius: 50%; z-index: 1; opacity: 0.55;
+        pointer-events: none;
+      }
+      .planet.p1 {
+        width: 120px; height: 120px; top: 16%; left: 9%;
+        background: radial-gradient(circle at 30% 30%, #7db9ff, #2b58a6 60%, #16244d);
+        box-shadow: 0 0 60px rgba(60, 120, 255, 0.35);
+        animation: float1 14s ease-in-out infinite;
+      }
+      .planet.p1::before {
+        content: ''; position: absolute; inset: -16px -36px;
+        border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%;
+        transform: rotateX(72deg);
+      }
+      .planet.p2 {
+        width: 70px; height: 70px; bottom: 18%; right: 11%;
+        background: radial-gradient(circle at 30% 30%, #c9a7ff, #6a3fb0 60%, #2a1a4d);
+        box-shadow: 0 0 40px rgba(123, 44, 191, 0.35);
+        animation: float2 18s ease-in-out infinite;
+      }
       .banner-content { position: relative; z-index: 10; max-width: 760px; }
       .avatar {
         width: 150px; height: 150px; border-radius: 50%; margin: 0 auto 28px;
@@ -232,10 +254,20 @@ const { title, description = '知不足而奋进，望远山而力行' } = Astro
 
       @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
       @keyframes twinkle { 0% { opacity: 0.4; } 100% { opacity: 0.9; } }
+      @keyframes float1 {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(14px, -18px); }
+      }
+      @keyframes float2 {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(-12px, 14px); }
+      }
 
       @media (max-width: 768px) {
         .banner-name { font-size: 36px; }
         .avatar { width: 120px; height: 120px; font-size: 40px; }
+        .planet.p1 { width: 80px; height: 80px; left: 6%; }
+        .planet.p2 { width: 48px; height: 48px; right: 6%; }
         .banner-motto { font-size: 18px; padding: 18px; }
         nav { gap: 15px; }
         .post-list { grid-template-columns: 1fr; gap: 16px; }
