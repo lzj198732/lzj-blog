@@ -140,6 +140,7 @@ const { title, description = '知不足而奋进，望远山而力行' } = Astro
       }
       .card-body { padding: 24px; }
       .card-meta { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; flex-wrap: wrap; }
+      .post-meta-bottom { margin: 22px 4px 0; }
       .badge {
         display: inline-block; background: rgba(0, 114, 255, 0.2); color: var(--accent);
         font-size: 0.78rem; font-weight: 600; padding: 3px 12px; border-radius: 15px;
@@ -173,7 +174,7 @@ const { title, description = '知不足而奋进，望远山而力行' } = Astro
       .more-link:hover { color: #fff; }
 
       /* 首页相册网格 */
-      .home-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .home-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
       .home-gallery-item {
         display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden;
         border: 1px solid var(--line); background: #1c1c26; text-decoration: none;

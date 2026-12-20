@@ -23,13 +23,14 @@ const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : undefined;
 <Base title={fm.title} description={fm.description}>
   <div class="wrap" style="padding:60px 20px;">
     <article class="prose">
-      <div class="card-meta">
-        {fm.category && <span class="badge">{fm.category}</span>}
-        <span class="post-date">{fm.date}</span>
-      </div>
       <h1>{fm.title}</h1>
       <Post />
     </article>
+
+    <div class="card-meta post-meta-bottom">
+      {fm.category && <span class="badge">{fm.category}</span>}
+      <span class="post-date">{fm.date}</span>
+    </div>
 
     <div class="article-nav">
       {older ? (
