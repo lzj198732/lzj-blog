@@ -1,5 +1,12 @@
 [
     {
+        "id": 2,
+        "title": "这酒店的泳池很漂亮",
+        "category": "温泉",
+        "file": "\/images\/gallery\/160226_8492c5d0.jpg",
+        "date": "2026-12-20"
+    },
+    {
         "id": 1,
         "title": "雪地骑车",
         "category": "日常",
