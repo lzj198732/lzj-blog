@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../posts';
+
+export function getStaticPaths() {
+  const PAGE_SIZE = 9;
+  const lastPage = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+  return Array.from({ length: lastPage }, (_, i) => {
+    const p = i + 1;
+    return {
+      params: p === 1 ? { page: undefined } : { page: String(p) },
+      props: {
+        currentPage: p,
+        items: posts.slice(i * PAGE_SIZE, (i + 1) * PAGE_SIZE),
+        lastPage,
+      },
+    };
+  });
+}
+
+const PAGE_SIZE = 9;
+
+const { currentPage, items, lastPage: last } = Astro.props;
+const prevUrl = currentPage === 2 ? '/articles/' : currentPage > 1 ? `/articles/${currentPage - 1}/` : null;
+const nextUrl = currentPage < last ? `/articles/${currentPage + 1}/` : null;
+---
+
+<Base title="文章" description="全部技术分享文章">
+  <div class="wrap" style="padding:60px 20px 60px;">
+    <h2 class="section-title">文章</h2>
+
+    {
+      posts.length === 0 ? (
+        <p style="text-align:center;color:#999;">还没有发布文章，去后台写第一篇吧。</p>
+      ) : (
+        <>
+          <ul class="post-list post-list--single">
+            {items.map((post) => (
+              <li class="card">
+                <div class="card-body">
+                  <h3>
+                    <a class="post-title" href={`/blog/${post.slug}/`}>{post.title}</a>
+                  </h3>
+                  {post.description && <p class="post-desc">{post.description}</p>}
+                  <div class="card-meta">
+                    {post.category && <span class="badge">{post.category}</span>}
+                    <span class="post-date">{post.date}</span>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {last > 1 && (
+            <nav class="pager">
+              {prevUrl ? (
+                <a class="pager-btn" href={prevUrl}>上一页</a>
+              ) : (
+                <span class="pager-btn disabled">上一页</span>
+              )}
+              <span class="pager-info">第 {currentPage} / {last} 页</span>
+              {nextUrl ? (
+                <a class="pager-btn" href={nextUrl}>下一页</a>
+              ) : (
+                <span class="pager-btn disabled">下一页</span>
+              )}
+            </nav>
+          )}
+        </>
+      )
+    }
+  </div>
+</Base>

@@ -112,6 +112,17 @@ const { title, description = '知不足而奋进，望远山而力行' } = Astro
 
       /* 文章卡片列表 */
       .post-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; grid-template-columns: repeat(3, 1fr); }
+      .post-list--single { grid-template-columns: 1fr; gap: 18px; }
+
+      /* 分页 */
+      .pager { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 36px; }
+      .pager-btn {
+        display: inline-block; padding: 10px 22px; border: 1px solid var(--line); border-radius: 10px;
+        text-decoration: none; color: #fff; transition: all 0.3s;
+      }
+      .pager-btn:hover { background: rgba(0, 114, 255, 0.15); transform: translateY(-2px); }
+      .pager-btn.disabled { opacity: 0.45; pointer-events: none; }
+      .pager-info { color: var(--faint); font-size: 0.9rem; }
       .card {
         background: var(--card); border: 1px solid var(--line); border-radius: 15px;
         overflow: hidden; backdrop-filter: blur(10px);
@@ -128,7 +139,7 @@ const { title, description = '知不足而奋进，望远山而力行' } = Astro
         font-size: 2.2rem; background: linear-gradient(135deg, #1a1a45, #0f3460);
       }
       .card-body { padding: 24px; }
-      .card-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+      .card-meta { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; flex-wrap: wrap; }
       .badge {
         display: inline-block; background: rgba(0, 114, 255, 0.2); color: var(--accent);
         font-size: 0.78rem; font-weight: 600; padding: 3px 12px; border-radius: 15px;

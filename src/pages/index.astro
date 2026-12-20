@@ -36,14 +36,14 @@ const avatarSrc = avatarExt ? `/images/avatar.${avatarExt}` : null;
           {posts.slice(0, 9).map((post) => (
             <li class="card">
               <div class="card-body">
-                <div class="card-meta">
-                  {post.category && <span class="badge">{post.category}</span>}
-                  <span class="post-date">{post.date}</span>
-                </div>
                 <h3>
                   <a class="post-title" href={`/blog/${post.slug}/`}>{post.title}</a>
                 </h3>
                 {post.description && <p class="post-desc">{post.description}</p>}
+                <div class="card-meta">
+                  {post.category && <span class="badge">{post.category}</span>}
+                  <span class="post-date">{post.date}</span>
+                </div>
               </div>
             </li>
           ))}
