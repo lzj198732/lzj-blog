@@ -2,7 +2,7 @@
 title: "关于"
 ---
 
-![暗色个性男孩背影图生成](/images/inpost/022129_25d46f81.jpg)
+<img class="center">![暗色个性男孩背影图生成](/images/inpost/022129_25d46f81.jpg)</img>
 
 刘志军，1987 年生，一名热爱钻研的技术爱好者。
 
