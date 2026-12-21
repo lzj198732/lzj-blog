@@ -73,14 +73,56 @@ const galleryImages = galleryData.slice(0, 4);
     {
       galleryImages.length ? (
         <>
-          <div class="home-gallery">
-            {galleryImages.map((img) => (
-              <a class="home-gallery-item" href="/gallery/">
+          <div class="home-gallery" id="home-gallery">
+            {galleryImages.map((img, i) => (
+              <div class="home-gallery-item" onclick={`openHomeLightbox(${i})`}>
                 <img src={img.file} alt={img.title} loading="lazy" />
                 <span class="home-gallery-cap">{img.title}</span>
-              </a>
+              </div>
             ))}
           </div>
+
+          {
+            galleryImages.length > 0 && (
+              <div class="lightbox" id="home-lightbox">
+                <span class="lightbox-close" onclick="closeHomeLightbox()">&times;</span>
+                <div class="lightbox-nav lightbox-prev" onclick="prevHome()">&#10094;</div>
+                <img class="lightbox-img" id="home-lightbox-img" src="" alt="" />
+                <div class="lightbox-caption" id="home-lightbox-cap"></div>
+                <div class="lightbox-nav lightbox-next" onclick="nextHome()">&#10095;</div>
+              </div>
+            )
+          }
+
+          <script>
+            const homeImgs = Array.from(document.querySelectorAll('#home-gallery img')).map((img) => ({
+              src: img.getAttribute('src'),
+              name: img.getAttribute('alt'),
+            }));
+            let homeIdx = 0;
+            const homeLb = document.getElementById('home-lightbox');
+            const homeLbImg = document.getElementById('home-lightbox-img');
+            const homeLbCap = document.getElementById('home-lightbox-cap');
+
+            function showHome(i) {
+              homeIdx = (i + homeImgs.length) % homeImgs.length;
+              homeLbImg.src = homeImgs[homeIdx].src;
+              homeLbImg.alt = homeImgs[homeIdx].name;
+              homeLbCap.textContent = homeImgs[homeIdx].name;
+            }
+            window.openHomeLightbox = (i) => { showHome(i); homeLb.classList.add('active'); };
+            window.closeHomeLightbox = () => homeLb.classList.remove('active');
+            window.prevHome = () => showHome(homeIdx - 1);
+            window.nextHome = () => showHome(homeIdx + 1);
+
+            homeLb?.addEventListener('click', (e) => { if (e.target === homeLb) closeHomeLightbox(); });
+            document.addEventListener('keydown', (e) => {
+              if (!homeLb?.classList.contains('active')) return;
+              if (e.key === 'Escape') closeHomeLightbox();
+              if (e.key === 'ArrowLeft') prevHome();
+              if (e.key === 'ArrowRight') nextHome();
+            });
+          </script>
           <div class="more-row">
             <a class="more-btn" href="/gallery/">更多相册 →</a>
           </div>

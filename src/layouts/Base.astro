@@ -216,7 +216,7 @@ const pageTitle = title === SITE_NAME || title === '' ? SITE_NAME : `${title}-${
       /* 首页相册网格 */
       .home-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
       .home-gallery-item {
-        display: block; border-radius: 12px; overflow: hidden;
+        display: block; border-radius: 12px; overflow: hidden; cursor: pointer;
         border: 1px solid var(--line); background: #1c1c26; text-decoration: none;
         transition: transform 0.3s;
       }
