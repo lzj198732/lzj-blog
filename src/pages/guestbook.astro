@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Twikoo 云函数地址（Netlify 部署后回填，形如 https://xxx.netlify.app/.netlify/functions/twikoo）
+const TWIKOO_ENV_ID = '';
+---
+
+<Base title="留言板" description="给我留言，欢迎交流">
+  <div class="wrap" style="padding:60px 20px 60px;">
+    <h2 class="section-title">留言板</h2>
+    <p style="color:var(--muted); margin:10px 0 24px;">有什么想说的、问题或建议，欢迎在这里留言，我会尽量回复。</p>
+    <div id="tcomment"></div>
+  </div>
+
+  <script define:vars={{ envId: TWIKOO_ENV_ID }}>
+    const mount = document.getElementById('tcomment');
+    if (envId) {
+      const s = document.createElement('script');
+      s.src = 'https://s4.zstatic.net/npm/twikoo@2.0.20/dist/twikoo.min.js';
+      s.onload = () => {
+        window.twikoo.init({
+          envId,
+          el: '#tcomment',
+          path: '/guestbook/',
+          lang: 'zh-CN',
+        });
+      };
+      document.head.appendChild(s);
+    } else if (mount) {
+      mount.innerHTML = '<p style="text-align:center;color:#999;">留言板正在配置中，稍后再来。</p>';
+    }
+  </script>
+</Base>
