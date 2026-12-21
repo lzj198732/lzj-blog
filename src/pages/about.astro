@@ -1,15 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import aboutData from '../about.json';
 
-const paras = aboutData.body.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+const aboutModules = import.meta.glob('../about.md', { eager: true });
+const aboutMod = Object.values(aboutModules)[0] as any;
+const About = aboutMod.default;
+const fm = aboutMod.frontmatter;
 ---
 
-<Base title={aboutData.title} description="刘志军，1987 年生，热爱钻研的技术爱好者，从事温泉、水乐园及泳池工程设计。">
+<Base title={fm.title} description="刘志军，1987 年生，热爱钻研的技术爱好者，从事温泉、水乐园及泳池工程设计。">
   <div class="wrap" style="padding:60px 20px 60px;">
-    <h2 class="section-title">{aboutData.title}</h2>
+    <h2 class="section-title">{fm.title}</h2>
     <article class="prose">
-      {paras.map((p) => <p>{p}</p>)}
+      <About />
     </article>
   </div>
 </Base>
