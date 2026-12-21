@@ -1,16 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import aboutData from '../about.json';
+
+const paras = aboutData.body.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
 ---
 
-<Base title="关于" description="刘志军，1987 年生，热爱钻研的技术爱好者，从事温泉、水乐园及泳池工程设计。">
+<Base title={aboutData.title} description="刘志军，1987 年生，热爱钻研的技术爱好者，从事温泉、水乐园及泳池工程设计。">
   <div class="wrap" style="padding:60px 20px 60px;">
-    <h2 class="section-title">关于</h2>
+    <h2 class="section-title">{aboutData.title}</h2>
     <article class="prose">
-      <p>刘志军，1987 年生，一名热爱钻研的技术爱好者。</p>
-      <p>目前主要从事温泉、水乐园及泳池工程设计工作，日常与图纸、规范、工程细节打交道。以前也做过不少编程工作，喜欢从实际需求出发研究问题，比如开发一款真正好用的 CAD 批量打印插件，把繁琐的重复工作交给工具。</p>
-      <p>最近还喜欢倒腾 NAS 系统，研究网络存储、服务部署和各种实用小工具，在折腾中不断学习。</p>
-      <p>这里记录日常工作中的工程经验、设计心得、技术实践与踩坑记录。不求面面俱到，只希望把真正用过、验证过的东西沉淀下来。</p>
-      <p>欢迎交流，也希望这些内容能给同样在路上的朋友带来一点帮助。</p>
+      {paras.map((p) => <p>{p}</p>)}
     </article>
   </div>
 </Base>
