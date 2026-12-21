@@ -194,6 +194,9 @@ const pageTitle = title === SITE_NAME || title === '' ? SITE_NAME : `${title}-${
       article.prose h3 { color: #00a8ff; margin-top: 22px; }
       article.prose p { margin: 14px 0; color: var(--muted); }
       article.prose img { max-width: 100%; border-radius: 10px; margin: 18px 0; }
+      /* 居中工具类：文字/图片居中，图片用 HTML <img> 标签并加 class="center" */
+      article.prose .center, article.prose p.center { text-align: center; }
+      article.prose .center img, article.prose img.center { display: block; margin: 18px auto; }
       article.prose ul, article.prose ol { margin: 14px 0 18px 38px; color: var(--muted); }
       article.prose li { margin-bottom: 8px; }
       article.prose blockquote {
