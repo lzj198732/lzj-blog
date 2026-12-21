@@ -5,6 +5,8 @@ interface Props {
 }
 
 const { title, description = '知不足而奋进，望远山而力行' } = Astro.props;
+const SITE_NAME = '刘志军博客';
+const pageTitle = title === SITE_NAME || title === '' ? SITE_NAME : `${title} · ${SITE_NAME}`;
 ---
 
 <!doctype html>
@@ -13,7 +15,7 @@ const { title, description = '知不足而奋进，望远山而力行' } = Astro
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     <style is:global>
       :root {
         --bg: #121212;
