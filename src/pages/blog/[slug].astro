@@ -25,6 +25,7 @@ const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : undefined;
     <article class="prose">
       <h1>{fm.title}</h1>
       <div class="article-meta">
+        {fm.pinned === true && <span class="badge pin">📌 置顶</span>}
         {fm.category && <span class="badge">{fm.category}</span>}
         <span class="post-date">{fm.date}</span>
       </div>

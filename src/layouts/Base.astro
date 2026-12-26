@@ -181,6 +181,11 @@ const pageTitle = title === SITE_NAME || title === '' ? SITE_NAME : `${title}-${
         display: inline-block; background: rgba(0, 114, 255, 0.2); color: var(--accent);
         font-size: 0.78rem; font-weight: 600; padding: 3px 12px; border-radius: 15px;
       }
+      /* 置顶标志：玫红渐变 + 图钉，和分类徽标区分开 */
+      .badge.pin {
+        background: linear-gradient(135deg, #ff2d6f, #ff7a45); color: #fff;
+        box-shadow: 0 2px 8px rgba(255, 45, 111, 0.35);
+      }
       .post-date { color: var(--faint); font-size: 0.82rem; }
       .post-title { font-size: 1.18rem; font-weight: 700; text-decoration: none; color: var(--accent); }
       .post-title:hover { color: #fff; }

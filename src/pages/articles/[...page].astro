@@ -43,6 +43,7 @@ const nextUrl = currentPage < last ? `/articles/${currentPage + 1}/` : null;
                   </h3>
                   {post.description && <p class="post-desc">{post.description}</p>}
                   <div class="card-meta">
+                    {post.pinned && <span class="badge pin">📌 置顶</span>}
                     {post.category && <span class="badge">{post.category}</span>}
                     <span class="post-date">{post.date}</span>
                   </div>
